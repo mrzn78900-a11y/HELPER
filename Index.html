@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Owner — सरल पेज</title>
+  <style>
+    :root{
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial;
+      --card-bg: #ffffff;
+      --page-bg: #f2f4f7;
+      --accent: #0b84ff;
+      --muted: #6b7280;
+    }
+    body{
+      margin:0;
+      background:var(--page-bg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      padding:24px;
+      color:#111827;
+    }
+    .card{
+      width:100%;
+      max-width:720px;
+      background:var(--card-bg);
+      border-radius:12px;
+      box-shadow:0 8px 30px rgba(11,12,16,0.06);
+      padding:20px;
+    }
+    header{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:10px;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:10px;
+      background:linear-gradient(135deg,#e9f2ff,#f8fbff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:var(--accent);
+      font-size:20px;
+    }
+    h1{ margin:0; font-size:18px; }
+    p.lead{ margin:6px 0 18px; color:var(--muted); }
+    .info-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-bottom:16px;
+    }
+    .box{
+      background:#f9fafb;
+      padding:12px;
+      border-radius:8px;
+      border:1px solid rgba(0,0,0,0.03);
+    }
+    .small{ font-size:12px; color:var(--muted); margin-bottom:6px; }
+    .big{ font-weight:600; word-break:break-all; }
+    .actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+    button, a.btn{
+      border:0;
+      padding:10px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      text-decoration:none;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+    .whatsapp{ background:#25D366; color:#fff; }
+    .call{ background:linear-gradient(90deg,#06b6d4,#0ea5a9); color:#fff; }
+    .copy{ background:#111827; color:#fff; }
+    .secondary{ background:transparent; color:var(--accent); border:1px dashed #dbeafe; padding:8px 10px; }
+    form{
+      margin-top:10px;
+      display:grid;
+      gap:8px;
+    }
+    input[type="text"], textarea{
+      width:100%;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #e6e9ee;
+      resize:vertical;
+      font-size:14px;
+    }
+    .note{ font-size:13px; color:var(--muted); margin-top:10px; }
+    footer{ margin-top:14px; text-align:center; color:var(--muted); font-size:13px; }
+    @media (max-width:560px){
+      .info-grid{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <header>
+      <div class="logo">Z</div>
+      <div>
+        <h1>Owner Contact Page</h1>
+        <p class="lead">Simple contact page — WhatsApp / Call / Copy Number</p>
+      </div>
+    </header>
+
+    <section class="info-grid" aria-label="Contact information">
+      <div class="box">
+        <div class="small">Owner</div>
+        <div class="big" id="owner-number">+91 8954285297</div>
+        <div class="actions">
+          <a id="wa-owner" class="btn whatsapp" target="_blank" rel="noopener noreferrer" href="#">
+            📱 WhatsApp
+          </a>
+          <a id="call-owner" class="btn call" href="tel:+918954285297">📞 Call</a>
+          <button class="btn copy" data-target="owner-number" onclick="copyNumber(event)">📋 Copy</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="small">Admin</div>
+        <div class="big" id="admin-number">+91 9759006404</div>
+        <div class="actions">
+          <a id="wa-admin" class="btn whatsapp" target="_blank" rel="noopener noreferrer" href="#">
+            📱 WhatsApp
+          </a>
+          <a class="btn call" href="tel:+919759006404">📞 Call</a>
+          <button class="btn copy" data-target="admin-number" onclick="copyNumber(event)">📋 Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="box" style="margin-bottom:12px;">
+      <div class="small">Website</div>
+      <div class="big">
+        <a href="https://tiktok-loots.vercel.app/" target="_blank" rel="noopener noreferrer">
+          tiktok-loots.vercel.app
+        </a>
+      </div>
+    </section>
+
+    <section class="box" aria-label="Send message">
+      <div class="small">Direct message (WhatsApp)</div>
+
+      <form id="msgForm" onsubmit="sendWhatsAppMessage(event)">
+        <input type="text" id="senderName" placeholder="Aapka naam (optional)" />
+        <textarea id="messageText" rows="4" placeholder="Yahan apna message likho..."></textarea>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="submit" class="btn whatsapp">✉️ Send to Owner (WhatsApp)</button>
+          <button type="button" class="btn secondary" onclick="openMail()">📧 Send by Email</button>
+        </div>
+      </form>
+      <div class="note">WhatsApp bhejne par aapke device me WhatsApp open hoga</div>
+    </section>
+
+    <footer>Made for you — numbers updated ✅</footer>
+  </main>
+
+  <script>
+    function normalizeNumber(n){
+      return n.replace(/[\\s+\\-()]/g, '');
+    }
+
+    (function setWhatsAppLinks(){
+      const owner = normalizeNumber(document.getElementById('owner-number').textContent);
+      const admin = normalizeNumber(document.getElementById('admin-number').textContent);
+
+      document.getElementById('wa-owner').href = 'https://wa.me/' + owner.replace(/^\\+/, '') + '?text=' + encodeURIComponent('Hello');
+      document.getElementById('wa-admin').href  = 'https://wa.me/' + admin.replace(/^\\+/, '') + '?text=' + encodeURIComponent('Hello');
+    })();
+
+    function copyNumber(e){
+      const targetId = e.currentTarget.getAttribute('data-target');
+      const text = document.getElementById(targetId).textContent.trim();
+      navigator.clipboard?.writeText(text).then(() => {
+        alert('Number copied: ' + text);
+      }).catch(()=> {
+        const tmp = document.createElement('input');
+        document.body.appendChild(tmp);
+        tmp.value = text;
+        tmp.select();
+        document.execCommand('copy');
+        tmp.remove();
+        alert('Number copied: ' + text);
+      });
+    }
+
+    function sendWhatsAppMessage(e){
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const msg  = document.getElementById('messageText').value.trim();
+      if(!msg){
+        alert('Pehele message likho.');
+        return;
+      }
+      const finalMsg = (name ? (name + '\\n') : '') + msg;
+      const owner = normalizeNumber(document.getElementById('owner-number').textContent).replace(/^\\+/, '');
+      const url = 'https://wa.me/' + owner + '?text=' + encodeURIComponent(finalMsg);
+      window.open(url, '_blank');
+    }
+
+    function openMail(){
+      const subject = encodeURIComponent('Contact from website');
+      const body = encodeURIComponent(document.getElementById('senderName').value + '\\n\\n' + document.getElementById('messageText').value);
+      window.location.href = 'mailto:owner@example.com?subject=' + subject + '&body=' + body;
+    }
+  </script>
+</body>
+</html>
